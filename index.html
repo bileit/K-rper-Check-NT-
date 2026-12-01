@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Körper-Check: Quiz & Spiele</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9efff;--ink:#1d1b3a;--card:#fff;--line:#1d1b3a;--o:#ff6b87;--m:#ffa733;--k:#4cc3f0;--s:#a58bff;--ok:#3ccf91;--bad:#ff5a5a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15132e;--ink:#f3f0ff;--card:#262247;--line:#000}}
+:root[data-theme="dark"]{--bg:#15132e;--ink:#f3f0ff;--card:#262247;--line:#000}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',Arial,sans-serif;font-size:18px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(28px,6vw,46px);margin:6px 0;line-height:1.05}
+h1 span{display:inline-block;transform:rotate(-6deg)}
+.stars{background:#ffd23f;color:#1d1b3a;border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;box-shadow:3px 3px 0 var(--line)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button,.chip{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;font-weight:600;box-shadow:3px 3px 0 var(--line);transition:transform .1s}
+nav button:active,.chip:active,.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+nav button.on{background:#1d1b3a;color:#fff}
+:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+section{display:none}section.on{display:block}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line)}
+h2{margin:0 0 8px;font-size:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip.on{background:#1d1b3a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:12px}
+.fact{border:3px solid var(--line);border-radius:20px;padding:14px;min-height:170px;color:#1d1b3a;text-align:left;box-shadow:4px 4px 0 var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.fact .em{font-size:46px;line-height:1}
+.fact b{font-size:20px}
+.fact small{font-size:14px;font-weight:500;opacity:.75}
+.fact p{margin:0;font-size:16px}
+.c-o{background:var(--o)}.c-m{background:var(--m)}.c-k{background:var(--k)}.c-s{background:var(--s)}
+.bar{height:16px;border:3px solid var(--line);border-radius:99px;background:var(--bg);overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.q{font-size:22px;font-weight:600;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:12px 16px;text-align:left;font-weight:500;box-shadow:3px 3px 0 var(--line)}
+.opt.right{background:var(--ok);color:#1d1b3a}.opt.wrong{background:var(--bad);color:#1d1b3a}
+.fb{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg);border:3px dashed var(--line);display:none}
+.go{margin-top:12px;border:3px solid var(--line);background:#ffd23f;color:#1d1b3a;border-radius:14px;padding:10px 20px;font-weight:700;box-shadow:3px 3px 0 var(--line)}
+.big{font-size:60px;text-align:center;margin:0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.mc{aspect-ratio:1/1.05;border:3px solid var(--line);border-radius:16px;background:var(--s);font-size:13px;font-weight:600;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:3px 3px 0 var(--line);color:#1d1b3a;line-height:1.1}
+.mc .em{font-size:clamp(24px,7vw,42px)}
+.mc.back{font-size:clamp(28px,8vw,44px);background:repeating-linear-gradient(45deg,var(--s),var(--s) 10px,#b9a5ff 10px,#b9a5ff 20px)}
+.mc.up{background:#fff}.mc.done{background:var(--ok)}
+.react{height:240px;border:3px solid var(--line);border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:700;background:var(--k);color:#1d1b3a;cursor:pointer;user-select:none;padding:12px;box-shadow:5px 5px 0 var(--line)}
+.react.wait{background:var(--bad)}.react.now{background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .opt{flex:1;text-align:center;font-size:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><span>🧬</span> Körper-Check</h1><div class="stars" id="stars">⭐ 0 Sterne</div></header>
+<nav id="nav">
+<button data-t="facts" class="on">🤯 Fakten</button><button data-t="quiz">❓ Quiz</button><button data-t="mem">🃏 Memory</button><button data-t="tf">⚡ Wahr oder falsch</button><button data-t="rx">👀 Reaktionstest</button>
+</nav>
+
+<section id="facts" class="on"><div class="panel"><h2>Krasse Fakten über deinen Körper</h2><p>Tippe auf eine Karte, um mehr zu erfahren!</p><div class="chips" id="fchips"></div><div class="grid" id="fgrid"></div></div></section>
+
+<section id="quiz"><div class="panel" id="qbox"></div></section>
+
+<section id="mem"><div class="panel"><h2>Memory: Organ und Aufgabe</h2><p>Finde jeweils das Organ und seine passende Aufgabe.</p><div>Züge: <b id="mmoves">0</b></div><div class="mem" id="mgrid"></div><button class="go" id="mnew">Neu mischen</button></div></section>
+
+<section id="tf"><div class="panel" id="tfbox"></div></section>
+
+<section id="rx"><div class="panel"><h2>Reaktionstest</h2><p>Dein Auge sieht das Signal, das Gehirn entscheidet, die Hand drückt. Warte, bis es grün wird, und tippe dann so schnell du kannst.</p><div class="react" id="rbox" tabindex="0" role="button">Tippe zum Starten</div><p id="rinfo">Ein typischer Wert liegt bei etwa 200 bis 300 Millisekunden.</p></div></section>
+</div>
+
+<script>
+const CATS={o:['🫀 Organe','c-o'],m:['💪 Muskeln','c-m'],k:['🦴 Knochen','c-k'],s:['👁️ Sinne','c-s']};
+let stars=0;
+function addStars(n){stars+=n;document.getElementById('stars').textContent='⭐ '+stars+(stars===1?' Stern':' Sterne')}
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Navigation */
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
+
+/* Fakten */
+const FACTS=[
+['o','🫀','Herz','Dein Herz schlägt etwa 100.000-mal pro Tag und pumpt dabei rund 7.000 Liter Blut durch den Körper.'],
+['o','🧠','Gehirn','Es hat ca. 86 Milliarden Nervenzellen und wiegt nur etwa 2 % deines Körpers, braucht aber rund 20 % der Energie.'],
+['o','🫁','Lunge','Würde man die Lungenbläschen ausbreiten, wären sie etwa 70 m² groß. Das ist so viel wie eine kleine Wohnung.'],
+['o','🧴','Haut','Die Haut ist dein größtes Organ. Sie schützt dich, regelt die Wärme und fühlt jede Berührung.'],
+['o','🍽️','Darm','Dein Darm ist mehrere Meter lang. Dort wird die Nahrung in winzige Bausteine zerlegt.'],
+['m','💪','600 Muskeln','Du hast über 600 Muskeln. Sie machen etwa 40 % deines Körpergewichts aus.'],
+['m','🍑','Der Größte','Der größte Muskel ist der Gesäßmuskel. Er hilft beim Aufrechtgehen, Rennen und Treppensteigen.'],
+['m','🔁','Teamwork','Muskeln können nur ziehen, nicht schieben. Deshalb arbeiten sie als Gegenspieler, zum Beispiel Bizeps und Trizeps.'],
+['m','❤️','Dauerläufer','Der Herzmuskel arbeitet dein ganzes Leben ohne Pause. Kein anderer Muskel schafft das.'],
+['k','🦴','206 Knochen','Erwachsene haben 206 Knochen. Babys kommen mit rund 300 zur Welt, viele wachsen später zusammen.'],
+['k','🦵','Der Längste','Der Oberschenkelknochen ist der längste und stärkste Knochen im Körper.'],
+['k','🔬','Winzig','Der Steigbügel im Ohr ist der kleinste Knochen. Er ist nur etwa 3 mm lang.'],
+['k','♻️','Umbau','Dein Skelett baut sich ständig um. Etwa alle 10 Jahre ist ein Großteil der Knochen erneuert.'],
+['s','👁️','Auge','In deinen Augen sitzen über 100 Millionen Lichtsinneszellen. Das Bild auf der Netzhaut steht zuerst auf dem Kopf.'],
+['s','👃','Nase','Die Nase kann Tausende verschiedene Gerüche unterscheiden. Riechen und Schmecken arbeiten eng zusammen.'],
+['s','👅','Zunge','Wir schmecken süß, sauer, salzig, bitter und umami (herzhaft). „Scharf“ ist eigentlich ein Schmerzreiz.'],
+['s','👂','Ohr','Im Innenohr sitzt auch dein Gleichgewichtsorgan. Darum wird dir beim Drehen schwindelig.'],
+['s','🖐️','Tastsinn','Deine Fingerspitzen haben besonders viele Tastsinneszellen. Darum spürst du dort so fein.']
+];
+let fcat='all';
+function renderFacts(){
+$('fchips').innerHTML='<button class="chip'+(fcat==='all'?' on':'')+'" data-c="all">Alle</button>'+Object.entries(CATS).map(([k,v])=>`<button class="chip${fcat===k?' on':''}" data-c="${k}">${v[0]}</button>`).join('');
+$('fgrid').innerHTML=FACTS.filter(f=>fcat==='all'||f[0]===fcat).map((f,i)=>`<button class="fact ${CATS[f[0]][1]}" data-i="${FACTS.indexOf(f)}" aria-expanded="false"><span class="em">${f[1]}</span><b>${f[2]}</b><small>${CATS[f[0]][0].slice(3)} · antippen</small></button>`).join('')}
+$('fchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fcat=b.dataset.c;renderFacts()}});
+$('fgrid').addEventListener('click',e=>{const b=e.target.closest('.fact');if(!b)return;const f=FACTS[b.dataset.i];
+const open=b.getAttribute('aria-expanded')==='true';
+b.setAttribute('aria-expanded',!open);
+b.innerHTML=open?`<span class="em">${f[1]}</span><b>${f[2]}</b><small>${CATS[f[0]][0].slice(3)} · antippen</small>`:`<p>${f[3]}</p>`});
+renderFacts();
+
+/* Quiz */
+const QS=[
+['o','Welches Organ pumpt das Blut durch den Körper?',['Herz','Lunge','Leber','Niere'],0,'Das Herz ist etwa so groß wie deine Faust und ein starker Hohlmuskel.'],
+['o','Wo gelangt Sauerstoff aus der Atemluft ins Blut?',['Im Magen','In den Lungenbläschen','In der Leber','Im Herzen'],1,'In den Lungenbläschen geht Sauerstoff ins Blut und Kohlendioxid wird abgegeben.'],
+['o','Welches ist das größte Organ des Menschen?',['Die Leber','Das Gehirn','Die Haut','Der Darm'],2,'Die Haut bedeckt etwa 2 m² und wiegt mehrere Kilogramm.'],
+['o','Welches Organ filtert das Blut und bildet Urin?',['Die Niere','Die Milz','Der Magen','Die Gallenblase'],0,'Beide Nieren filtern jeden Tag viele Liter Blut.'],
+['o','Was macht die Leber unter anderem?',['Sie speichert Luft','Sie baut Stoffe um und entgiftet das Blut','Sie lässt uns hören','Sie pumpt Blut'],1,'Die Leber ist eine Art Chemiefabrik des Körpers.'],
+['m','Wie viele Muskeln hat der Mensch ungefähr?',['50','100','Über 600','Über 3.000'],2,'Es sind über 600 Skelettmuskeln, je nach Zählweise.'],
+['m','Welcher ist der größte Muskel des Körpers?',['Bizeps','Gesäßmuskel','Wadenmuskel','Bauchmuskel'],1,'Der große Gesäßmuskel (Gluteus maximus) hält dich aufrecht.'],
+['m','Wie heißt der Gegenspieler des Bizeps?',['Trizeps','Deltamuskel','Kaumuskel','Zwerchfell'],0,'Der Bizeps beugt den Arm, der Trizeps streckt ihn.'],
+['m','Was können Muskeln aktiv tun?',['Sich verlängern','Schieben','Sich zusammenziehen','Sich verdrehen'],2,'Muskeln können nur ziehen. Zum Zurückbewegen braucht es einen Gegenspieler.'],
+['m','Was verbindet einen Muskel mit dem Knochen?',['Bänder','Sehnen','Knorpel','Adern'],1,'Sehnen übertragen die Zugkraft. Bänder verbinden dagegen Knochen mit Knochen.'],
+['k','Wie viele Knochen hat ein Erwachsener?',['106','206','306','406'],1,'Es sind 206. Babys haben mehr, weil viele erst später verwachsen.'],
+['k','Welcher ist der längste Knochen?',['Schienbein','Oberarmknochen','Oberschenkelknochen','Wirbelsäule'],2,'Der Oberschenkelknochen (Femur) macht etwa ein Viertel deiner Körpergröße aus.'],
+['k','Wo liegt der kleinste Knochen des Körpers?',['Im Ohr','Im Finger','In der Nase','Im Fuß'],0,'Der Steigbügel im Mittelohr ist nur wenige Millimeter groß.'],
+['k','Welcher Teil schützt das Gehirn?',['Brustbein','Becken','Schädel','Schulterblatt'],2,'Der Schädel besteht aus mehreren Knochenplatten, die zusammengewachsen sind.'],
+['k','Wofür braucht dein Körper Knochen NICHT?',['Zum Stützen','Zum Schützen','Zur Blutbildung','Zum Verdauen'],3,'Knochen stützen, schützen und bilden im Mark Blutzellen, verdauen aber nichts.'],
+['s','Was gehört NICHT zu den fünf Geschmacksrichtungen?',['Süß','Bitter','Umami','Scharf'],3,'Schärfe wird über Schmerz- und Wärmerezeptoren wahrgenommen.'],
+['s','Wo sitzt dein Gleichgewichtsorgan?',['Im Auge','Im Innenohr','In der Nase','Im Nacken'],1,'Winzige Flüssigkeitsgänge im Innenohr melden dem Gehirn jede Drehung.'],
+['s','Was passiert mit der Pupille bei hellem Licht?',['Sie wird größer','Sie wird kleiner','Sie wird blau','Nichts'],1,'Die Pupille verengt sich und schützt so die Netzhaut vor zu viel Licht.'],
+['s','Wie steht das Bild auf der Netzhaut?',['Normal','Auf dem Kopf','Spiegelverkehrt und klein','Gar nicht'],1,'Dein Gehirn dreht das Bild automatisch richtig herum.'],
+['s','Welcher Sinn sitzt in der ganzen Haut?',['Der Tastsinn','Der Gehörsinn','Der Geruchssinn','Der Sehsinn'],0,'Die Haut spürt Druck, Wärme, Kälte und Schmerz.']
+];
+let qs=[],qi=0,qscore=0;
+function quizMenu(){
+$('qbox').innerHTML='<h2>Quiz: Was weißt du?</h2><p>Wähle ein Thema. Du bekommst 8 Fragen und für jede richtige Antwort einen Stern.</p><div class="chips"><button class="chip" data-q="all">🎲 Alles gemischt</button>'+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-q="${k}">${v[0]}</button>`).join('')+'</div>'}
+$('qbox').addEventListener('click',e=>{
+const c=e.target.closest('[data-q]');
+if(c){const pool=QS.filter(q=>c.dataset.q==='all'||q[0]===c.dataset.q);qs=shuffle(pool).slice(0,8);qi=0;qscore=0;showQ();return}
+const o=e.target.closest('.opt');if(o&&!o.disabled&&o.dataset.k!==undefined){answerQ(o);return}
+if(e.target.id==='qnext'){qi++;qi<qs.length?showQ():endQ()}
+if(e.target.id==='qmenu')quizMenu()});
+function showQ(){
+const q=qs[qi];const idx=shuffle([0,1,2,3]);
+$('qbox').innerHTML=`<small>${CATS[q[0]][0]} · Frage ${qi+1} von ${qs.length}</small><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div><p class="q">${q[1]}</p><div class="opts">${idx.map(i=>`<button class="opt" data-k="${i}">${q[2][i]}</button>`).join('')}</div><div class="fb" id="qfb"></div>`}
+function answerQ(o){
+const q=qs[qi],ok=+o.dataset.k===q[3];
+document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===q[3])b.classList.add('right')});
+if(ok){qscore++;addStars(1)}else o.classList.add('wrong');
+const fb=$('qfb');fb.style.display='block';
+fb.innerHTML=`<b>${ok?'Richtig! 🎉':'Leider falsch.'}</b> ${q[4]}<br><button class="go" id="qnext">${qi+1<qs.length?'Weiter':'Ergebnis'}</button>`}
+function endQ(){
+const p=qscore/qs.length;
+const t=p===1?['🏆','Perfekt! Du bist ein Körper-Profi.']:p>=.6?['🥳','Stark gemacht!']:['💪','Guter Start. Probiere es nochmal!'];
+$('qbox').innerHTML=`<p class="big">${t[0]}</p><h2 style="text-align:center">${qscore} von ${qs.length} richtig</h2><p style="text-align:center">${t[1]}</p><div style="text-align:center"><button class="go" id="qmenu">Noch eine Runde</button></div>`}
+quizMenu();
+
+/* Memory */
+const PAIRS=[['🫀','Herz','Pumpt Blut'],['🫁','Lunge','Atmen'],['🧠','Gehirn','Denken und Steuern'],['👁️','Auge','Sehen'],['👂','Ohr','Hören und Gleichgewicht'],['👃','Nase','Riechen'],['🦴','Skelett','Stützt den Körper'],['💪','Muskeln','Bewegen']];
+let mopen=[],mmoves=0,mlock=false,mdone=0;
+function newMem(){
+mopen=[];mmoves=0;mdone=0;mlock=false;$('mmoves').textContent=0;
+const cards=[];PAIRS.forEach((p,i)=>{cards.push({i,t:`<span class="em">${p[0]}</span>${p[1]}`});cards.push({i,t:p[2]})});
+$('mgrid').innerHTML=shuffle(cards).map((c,n)=>`<button class="mc back" data-i="${c.i}" data-h="${encodeURIComponent(c.t)}" aria-label="Karte ${n+1}">❓</button>`).join('')}
+$('mgrid').addEventListener('click',e=>{
+const c=e.target.closest('.mc');if(!c||mlock||!c.classList.contains('back'))return;
+c.classList.remove('back');c.classList.add('up');c.innerHTML=decodeURIComponent(c.dataset.h);mopen.push(c);
+if(mopen.length===2){mmoves++;$('mmoves').textContent=mmoves;
+const [a,b]=mopen;
+if(a.dataset.i===b.dataset.i){a.classList.replace('up','done');b.classList.replace('up','done');mopen=[];mdone++;
+if(mdone===PAIRS.length){const s=mmoves<=12?5:mmoves<=18?3:1;addStars(s);setTimeout(()=>alert('Geschafft in '+mmoves+' Zügen! +'+s+' Sterne'),200)}}
+else{mlock=true;setTimeout(()=>{mopen.forEach(x=>{x.classList.remove('up');x.classList.add('back');x.innerHTML='❓'});mopen=[];mlock=false},900)}}});
+$('mnew').onclick=newMem;newMem();
+
+/* Wahr oder falsch */
+const TF=[
+['Erwachsene haben mehr Knochen als Babys.',false,'Babys haben rund 300, Erwachsene nur 206.'],
+['Das Herz ist ein Muskel.',true,'Es ist ein Hohlmuskel, der nie Pause macht.'],
+['Die Haut ist das größte Organ des Menschen.',true,'Ja, sie bedeckt etwa 2 m².'],
+['Die Zunge hat feste Zonen: vorne süß, hinten bitter.',false,'Das ist ein Mythos. Alle Geschmacksrichtungen werden überall auf der Zunge erkannt.'],
+['Das Gehirn selbst spürt keinen Schmerz.',true,'Im Gehirn gibt es keine Schmerzrezeptoren. Die Hirnhäute und der Kopf schon.'],
+['Muskeln können aktiv schieben.',false,'Muskeln können nur ziehen.'],
+['Der Oberschenkelknochen ist der längste Knochen.',true,'Er ist der längste und stärkste.'],
+['Das Bild auf der Netzhaut steht zuerst auf dem Kopf.',true,'Das Gehirn dreht es automatisch um.'],
+['Wir nutzen nur 10 % unseres Gehirns.',false,'Ein Mythos. Über den Tag hinweg sind fast alle Bereiche aktiv.'],
+['Die Lunge pumpt sich selbst auf wie ein Muskel.',false,'Das Zwerchfell und die Atemmuskeln bewegen sie, die Lunge hat keinen eigenen Muskel zum Aufpumpen.'],
+['Im Ohr sitzt der kleinste Knochen des Körpers.',true,'Der Steigbügel ist nur etwa 3 mm lang.'],
+['Die Leber ist ein Teil des Verdauungssystems, das Blut filtert und Stoffe umbaut.',true,'Sie ist außerdem das schwerste innere Organ.']
+];
+let tfs=[],tfi=0,tfsc=0;
+function tfStart(){tfs=shuffle(TF).slice(0,8);tfi=0;tfsc=0;tfShow()}
+function tfShow(){
+const t=tfs[tfi];
+$('tfbox').innerHTML=`<h2>Wahr oder falsch?</h2><small>Aussage ${tfi+1} von ${tfs.length}</small><div class="bar"><i style="width:${tfi/tfs.length*100}%"></i></div><p class="q">${t[0]}</p><div class="row"><button class="opt" data-a="1">✅ Wahr</button><button class="opt" data-a="0">❌ Falsch</button></div><div class="fb" id="tffb"></div>`}
+$('tfbox').addEventListener('click',e=>{
+const b=e.target.closest('.opt');
+if(b&&b.dataset.a!==undefined&&!b.disabled){
+const t=tfs[tfi],ok=(b.dataset.a==='1')===t[1];
+document.querySelectorAll('#tfbox .opt').forEach(x=>x.disabled=true);
+b.classList.add(ok?'right':'wrong');if(ok){tfsc++;addStars(1)}
+const fb=$('tffb');fb.style.display='block';
+fb.innerHTML=`<b>${ok?'Richtig! 🎉':'Nicht ganz.'}</b> Die Aussage ist <b>${t[1]?'wahr':'falsch'}</b>. ${t[2]}<br><button class="go" id="tfnext">${tfi+1<tfs.length?'Weiter':'Ergebnis'}</button>`;return}
+if(e.target.id==='tfnext'){tfi++;if(tfi<tfs.length)tfShow();else
+$('tfbox').innerHTML=`<p class="big">${tfsc>=7?'🏆':tfsc>=4?'🥳':'💪'}</p><h2 style="text-align:center">${tfsc} von ${tfs.length} richtig</h2><div style="text-align:center"><button class="go" id="tfagain">Nochmal</button></div>`}
+if(e.target.id==='tfagain')tfStart()});
+tfStart();
+
+/* Reaktionstest */
+let rstate='idle',rtimer,rstart,rbest=null;
+function rclick(){
+const box=$('rbox');
+if(rstate==='idle'){rstate='wait';box.className='react wait';box.textContent='Warte … bis es grün wird';
+rtimer=setTimeout(()=>{rstate='go';box.className='react now';box.textContent='JETZT!';rstart=performance.now()},1200+Math.random()*2500)}
+else if(rstate==='wait'){clearTimeout(rtimer);rstate='idle';box.className='react';box.textContent='Zu früh! Tippe zum Neustart';}
+else if(rstate==='go'){const ms=Math.round(performance.now()-rstart);rstate='idle';box.className='react';
+box.textContent=ms+' ms. Nochmal?';
+if(rbest===null||ms<rbest)rbest=ms;
+if(ms<350)addStars(1);
+$('rinfo').textContent='Bestzeit: '+rbest+' ms. '+(ms<250?'Blitzschnell, dein Nervensystem ist fit!':ms<350?'Gut, das ist ein normaler Wert.':'Ein bisschen langsam. Versuch es nochmal!')}}
+$('rbox').addEventListener('click',rclick);
+$('rbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rclick()}});
+</script>
+</body>
+</html>
